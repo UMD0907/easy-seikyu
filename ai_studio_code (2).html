@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>請求書</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: #343a40;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        .invoice-wrapper {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 30px auto;
+            padding: 50px;
+            background-color: #fff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            box-sizing: border-box;
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 4px solid #0d6efd;
+        }
+
+        .invoice-header .title-section h1 {
+            font-size: 42px;
+            margin: 0;
+            color: #0d6efd;
+            font-weight: 700;
+        }
+        .invoice-header .title-section p {
+            font-size: 16px;
+            color: #6c757d;
+            margin: 5px 0 0 0;
+        }
+        
+        .invoice-header .invoice-meta {
+            text-align: right;
+            font-size: 15px;
+            color: #495057;
+        }
+        .invoice-meta p {
+            margin: 0 0 8px 0;
+        }
+        .invoice-meta strong {
+            font-weight: 700;
+            color: #212529;
+        }
+
+        .company-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .company-details .client-details,
+        .company-details .biller-details {
+            width: 48%;
+        }
+        
+        .company-details h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #dee2e6;
+            color: #0d6efd;
+        }
+
+        .company-details p {
+            font-size: 15px;
+            line-height: 1.9;
+            margin: 0 0 6px 0;
+        }
+        .company-details .client-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #212529;
+        }
+
+        .invoice-subject {
+            margin-bottom: 30px;
+        }
+
+        .invoice-subject table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #dee2e6;
+        }
+
+        .invoice-subject th, .invoice-subject td {
+            padding: 12px 15px;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .invoice-subject th {
+            width: 15%;
+            font-weight: 700;
+            background-color: #f8f9fa;
+            color: #495057;
+        }
+
+        .invoice-subject td {
+            color: #212529;
+            font-weight: 500;
+        }
+
+        .invoice-items table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        .invoice-items th, .invoice-items td {
+            padding: 15px;
+            font-size: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .invoice-items th {
+            background-color: #f8f9fa;
+            font-weight: 700;
+            color: #495057;
+            text-align: center;
+        }
+        
+        .invoice-items td {
+            color: #495057;
+            font-weight: 500;
+        }
+
+        .invoice-items tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .invoice-items .text-right {
+            text-align: right;
+        }
+        .invoice-items .text-center {
+            text-align: center;
+        }
+
+        .invoice-summary {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 40px;
+        }
+
+        .invoice-summary table {
+            width: 45%;
+            border-collapse: collapse;
+        }
+
+        .invoice-summary th, .invoice-summary td {
+            padding: 12px 15px;
+            font-size: 15px;
+        }
+        
+        .invoice-summary th {
+            text-align: right;
+            font-weight: 700;
+            color: #6c757d;
+        }
+        
+        .invoice-summary td {
+            text-align: right;
+            font-weight: 700;
+            color: #212529;
+        }
+
+        .invoice-summary .grand-total {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0d6efd;
+        }
+        .invoice-summary .grand-total th,
+        .invoice-summary .grand-total td {
+             padding-top: 20px;
+             padding-bottom: 20px;
+             border-top: 3px solid #0d6efd;
+        }
+
+        .invoice-footer {
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 2px solid #dee2e6;
+            font-size: 14px;
+            color: #6c757d;
+        }
+        .invoice-footer h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 12px;
+        }
+        .invoice-footer p {
+            margin: 0 0 6px 0;
+            line-height: 1.9;
+        }
+        
+        .bank-details {
+            margin-bottom: 35px;
+        }
+
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .invoice-wrapper {
+                width: 100%;
+                min-height: auto;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-wrapper">
+        <header class="invoice-header">
+            <div class="title-section">
+                <h1>請求書</h1>
+                <p>下記の通りご請求申し上げます。</p>
+            </div>
+            <div class="invoice-meta">
+                <p><strong>請求日:</strong> 2025年8月2日</p>
+            </div>
+        </header>
+
+        <section class="company-details">
+            <div class="client-details">
+                <h2>請求先</h2>
+                <p class="client-name">九電 株式会社 御中</p>
+            </div>
+            <div class="biller-details">
+                <h2>請求元</h2>
+                <p><strong>株式会社 Dream Future Creative</strong></p>
+                <p>〒231-0015</p>
+                <p>横浜市中区尾上町6-89 尾上町スカイビル6階C室</p>
+                <p>TEL: 045-221-6829</p>
+                <p>インボイス登録番号: TXXXXXXXXXXXXX</p>
+            </div>
+        </section>
+
+        <section class="invoice-subject">
+            <table>
+                <tr>
+                    <th>件名</th>
+                    <td>工事代金</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="invoice-items">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 40%;">品目</th>
+                        <th class="text-center">数量</th>
+                        <th class="text-center">単位</th>
+                        <th class="text-right">単価 (¥)</th>
+                        <th class="text-right">金額 (¥)</th>
+                        <th class="text-right">交通費 (¥)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>コア抜き</td>
+                        <td class="text-center">1</td>
+                        <td class="text-center">式</td>
+                        <td class="text-right">20,727</td>
+                        <td class="text-right">20,727</td>
+                        <td class="text-right">0</td>
+                    </tr>
+                    <tr>
+                        <td>補修</td>
+                        <td class="text-center">1</td>
+                        <td class="text-center">式</td>
+                        <td class="text-right">52,000</td>
+                        <td class="text-right">52,000</td>
+                        <td class="text-right">0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="invoice-summary">
+            <table>
+                <tbody>
+                    <tr>
+                        <th>小計</th>
+                        <td class="text-right">72,727</td>
+                    </tr>
+                    <tr>
+                        <th>消費税 (10%)</th>
+                        <td class="text-right">7,273</td>
+                    </tr>
+                    <tr>
+                        <th>立替経費</th>
+                        <td class="text-right">0</td>
+                    </tr>
+                    <tr class="grand-total">
+                        <th>ご請求額</th>
+                        <td class="text-right">¥80,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer class="invoice-footer">
+            <div class="bank-details">
+                <h3>お振込先</h3>
+                <p>銀行名: ゆうちょ銀行 〇一八店 (ゼロイチハチ支店)</p>
+                <p>口座種別: 普通</p>
+                <p>口座番号: 9371073</p>
+                <p>口座名義: カ)ドリームフューチャークリエイティブ</p>
+            </div>
+            <div class="notes">
+                <h3>備考</h3>
+                <p>お振込み手数料は貴社にてご負担くださいますようお願い申し上げます。</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

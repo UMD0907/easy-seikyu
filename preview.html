@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>請求書 - プレビュー</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/preview.css">
+</head>
+<body>
+
+    <div class="actions">
+        <button id="back-btn" class="btn btn-secondary">戻る</button>
+        <button id="print-btn" class="btn btn-primary">印刷</button>
+    </div>
+
+    <div class="invoice-wrapper">
+        <header class="invoice-header">
+            <div class="title-section">
+                <h1>請求書</h1>
+                <p>下記の通りご請求申し上げます。</p>
+            </div>
+            <div class="invoice-meta">
+                <p><strong>請求日:</strong> <span id="invoice-date"></span></p>
+            </div>
+        </header>
+
+        <section class="company-details">
+            <div class="client-details">
+                <h2>請求先</h2>
+                <p class="client-name"><span id="client-name"></span> 御中</p>
+            </div>
+            <div class="biller-details">
+                <h2>請求元</h2>
+                <p><strong id="biller-name"></strong></p>
+                <p id="biller-address"></p>
+                <p>TEL: <span id="biller-tel"></span></p>
+                <p>インボイス登録番号: <span id="biller-invoice-number"></span></p>
+            </div>
+        </section>
+
+        <section class="invoice-subject">
+            <table>
+                <tr>
+                    <th>件名</th>
+                    <td id="invoice-subject"></td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="invoice-items">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 40%;">品目</th>
+                        <th class="text-center">数量</th>
+                        <th class="text-center">単位</th>
+                        <th class="text-right">単価 (¥)</th>
+                        <th class="text-right">金額 (¥)</th>
+                        <th class="text-right">交通費 (¥)</th>
+                    </tr>
+                </thead>
+                <tbody id="items-body">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </section>
+
+        <section class="invoice-summary">
+            <table>
+                <tbody>
+                    <tr>
+                        <th>小計</th>
+                        <td class="text-right" id="subtotal"></td>
+                    </tr>
+                    <tr>
+                        <th>消費税 (10%)</th>
+                        <td class="text-right" id="tax"></td>
+                    </tr>
+                    <tr>
+                        <th>立替経費</th>
+                        <td class="text-right" id="total-transport"></td>
+                    </tr>
+                    <tr class="grand-total">
+                        <th>ご請求額</th>
+                        <td class="text-right" id="grand-total"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer class="invoice-footer">
+            <div class="bank-details">
+                <h3>お振込先</h3>
+                <p>銀行名: <span id="bank-name"></span></p>
+                <p>口座種別: <span id="account-type"></span></p>
+                <p>口座番号: <span id="account-number"></span></p>
+                <p>口座名義: <span id="account-name"></span></p>
+            </div>
+            <div class="notes">
+                <h3>備考</h3>
+                <p id="notes"></p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/preview.js"></script>
+</body>
+</html>
